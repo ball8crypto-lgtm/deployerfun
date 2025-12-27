@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>deployer.fun - Anti-Snipe Launchpad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --fire-purple: #5B3FD9;
+            --fire-orange: #FF6B4A;
+            --fire-yellow: #FFD93D;
+            --fire-dark: #1A0B2E;
+            --fire-light: #F8F4FF;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--fire-dark) 0%, #2D1B4E 50%, var(--fire-purple) 100%);
+            color: var(--fire-light);
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(26, 11, 46, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(255, 107, 74, 0.2);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--fire-light);
+            background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--fire-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--fire-orange);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 80px rgba(255, 107, 74, 0.5);
+        }
+        .hero-tagline {
+            font-family: 'Space Mono', monospace;
+            color: var(--fire-yellow);
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+        .hero p {
+            font-size: 1.6rem;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: rgba(248, 244, 255, 0.9);
+        }
+
+        /* Features Section */
+        .features-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 4rem 2rem 6rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--fire-yellow);
+            margin-bottom: 3rem;
+            font-weight: 800;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+        .feature-card {
+            background: rgba(91, 63, 217, 0.15);
+            border: 2px solid rgba(255, 107, 74, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--fire-orange);
+            box-shadow: 0 15px 50px rgba(255, 107, 74, 0.4);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--fire-yellow);
+            margin-bottom: 1.5rem;
+        }
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--fire-yellow);
+        }
+        .feature-card p {
+            color: rgba(248, 244, 255, 0.85);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        /* Deployments Section */
+        .deployments-section {
+            margin-bottom: 4rem;
+        }
+        .coins-section {
+            background: rgba(26, 11, 46, 0.6);
+            border: 2px solid rgba(255, 107, 74, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+        }
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--fire-yellow);
+        }
+        .coin-card {
+            background: rgba(91, 63, 217, 0.2);
+            border: 2px solid rgba(255, 107, 74, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            max-width: 700px;
+        }
+        .coin-card:hover {
+            transform: translateX(10px);
+            border-color: var(--fire-orange);
+            box-shadow: 0 8px 30px rgba(255, 107, 74, 0.4);
+        }
+        .coin-header {
+            margin-bottom: 1.5rem;
+        }
+        .coin-info h3 {
+            font-size: 1.8rem;
+            color: var(--fire-yellow);
+            margin-bottom: 0.5rem;
+        }
+        .coin-ticker {
+            font-family: 'Space Mono', monospace;
+            color: var(--fire-orange);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .coin-description {
+            color: rgba(248, 244, 255, 0.85);
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        .deployer-status {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 3rem;
+        }
+        .deployer-status p:first-child {
+            font-size: 1.5rem;
+            color: var(--fire-yellow);
+            margin-bottom: 1rem;
+        }
+        .deployer-status p:last-child {
+            font-size: 1.1rem;
+            color: rgba(248, 244, 255, 0.7);
+        }
+
+        /* Chat Section */
+        .chat-container {
+            margin-top: 4rem;
+        }
+        .chat-section {
+            background: rgba(26, 11, 46, 0.6);
+            border: 2px solid rgba(255, 107, 74, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .chat-section h3 {
+            color: var(--fire-yellow);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+        .chat-messages {
+            height: 500px;
+            overflow-y: auto;
+            margin-bottom: 2rem;
+            padding-right: 1rem;
+        }
+        .chat-message {
+            background: rgba(91, 63, 217, 0.25);
+            border-left: 4px solid var(--fire-orange);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+        .chat-message:hover {
+            background: rgba(91, 63, 217, 0.35);
+            transform: translateX(5px);
+        }
+        .chat-user {
+            color: var(--fire-yellow);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+        .chat-text {
+            color: rgba(248, 244, 255, 0.95);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        .chat-input-container {
+            display: flex;
+            gap: 1rem;
+        }
+        .chat-input {
+            flex: 1;
+            background: rgba(91, 63, 217, 0.3);
+            border: 2px solid rgba(255, 107, 74, 0.3);
+            border-radius: 15px;
+            padding: 1.2rem 1.5rem;
+            color: var(--fire-light);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--fire-orange);
+            box-shadow: 0 0 20px rgba(255, 107, 74, 0.3);
+        }
+        .chat-send-btn {
+            background: linear-gradient(135deg, var(--fire-orange), var(--fire-yellow));
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 15px;
+            color: var(--fire-dark);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .chat-send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(255, 107, 74, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 11, 46, 0.95);
+            border-top: 2px solid rgba(255, 107, 74, 0.2);
+            padding: 4rem 2rem;
+            margin-top: 6rem;
+        }
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-content h3 {
+            color: var(--fire-yellow);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        .footer-content p {
+            color: rgba(248, 244, 255, 0.8);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: rgba(26, 11, 46, 0.5); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--fire-orange); 
+            border-radius: 6px; 
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--fire-yellow); }
+
+        @media (max-width: 968px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">deployer.fun</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#deployments">Deployments</a></li>
+                <li><a href="#chat">Chat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>deployer.fun</h1>
+        <p class="hero-tagline">// The Anti-Snipe, Anti-Bundle Launchpad //</p>
+        <p>Simply mention @deployerfun on X with your token details and watch it deploy. Fair launches guaranteed. No bots. No rugs.</p>
+    </section>
+
+    <div class="features-container" id="features">
+        <h2 class="section-title">Why deployer.fun?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">SHIELD</div>
+                <h3>Anti-Bundling Tech</h3>
+                <p>Dual verification system prevents snipers. Every transaction verified twice before deployment.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">BOLT</div>
+                <h3>Fair Launch Only</h3>
+                <p>Deployer buys only 0.01 SOL per token. Everyone gets a fair shot.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">CASH</div>
+                <h3>Auto Creator Fees</h3>
+                <p>Creator fees automatically airdropped to dev wallets. No claiming needed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">TARGET</div>
+                <h3>Tweet to Deploy</h3>
+                <p>Mention @deployerfun with name, ticker, image, and chain choice (Bonk or PumpFun).</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="deployments-section" id="deployments">
+            <div class="coins-section">
+                <div class="section-header">
+                    <h2>Latest Deployments</h2>
+                </div>
+                <div class="coin-card">
+                    <div class="coin-header">
+                        <div class="coin-info">
+                            <h3>deployer.fun</h3>
+                            <span class="coin-ticker">$DEPLOYERFUN</span>
+                        </div>
+                    </div>
+                    <p class="coin-description">The official token of the anti-snipe revolution. Fair launches for everyone.</p>
+                </div>
+                <div class="deployer-status">
+                    <p>Deployer Not Live Yet</p>
+                    <p>Be the first to launch when we go live!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-container" id="chat">
+            <div class="chat-section">
+                <h3>Live Chat</h3>
+                <div class="chat-messages">
+                    <div class="chat-message">
+                        <div class="chat-user">DeployBot</div>
+                        <div class="chat-text">Welcome to deployer.fun! The anti-snipe launchpad is coming soon!</div>
+                    </div>
+                    <div class="chat-message">
+                        <div class="chat-user">anon#1337</div>
+                        <div class="chat-text">Finally a fair launch platform! When's the launch?</div>
+                    </div>
+                    <div class="chat-message">
+                        <div class="chat-user">DeployBot</div>
+                        <div class="chat-text">Stay tuned on X @deployerfun for the official announcement!</div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" placeholder="Send a message...">
+                    <button class="chat-send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>deployer.fun</h3>
+            <p>The first anti-snipe, anti-bundle launchpad on Solana. Fair launches for everyone. No bots, no rugs.</p>
+        </div>
+    </footer>
+
+    <script>
+        const chatInput = document.querySelector('.chat-input');
+        const chatSendBtn = document.querySelector('.chat-send-btn');
+        const chatMessages = document.querySelector('.chat-messages');
+
+        const botReplies = [
+            "That's fire! Can't wait for the launch!",
+            "Anti-snipe tech is exactly what we need!",
+            "Finally, a fair launch platform!",
+            "0.01 SOL deployer buys only? That's actually fair!",
+            "Goodbye bots, hello fair launches!",
+            "This is the future of token launches!",
+            "Following @deployerfun on X now!",
+            "No more rugs? I'm in!",
+            "The dual verification system sounds solid!",
+            "When moon? Just kidding, I'll wait for the fair launch!"
+        ];
+
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                const username = 'anon#' + Math.floor(Math.random() * 10000);
+                
+                const userMessage = document.createElement('div');
+                userMessage.className = 'chat-message';
+                userMessage.innerHTML = `
+                    <div class="chat-user">${username}</div>
+                    <div class="chat-text">${message}</div>
+                `;
+                chatMessages.appendChild(userMessage);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                chatInput.value = '';
+
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'chat-message';
+                    const randomReply = botReplies[Math.floor(Math.random() * botReplies.length)];
+                    const botUser = 'anon#' + Math.floor(Math.random() * 10000);
+                    botMessage.innerHTML = `
+                        <div class="chat-user">${botUser}</div>
+                        <div class="chat-text">${randomReply}</div>
+                    `;
+                    chatMessages.appendChild(botMessage);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000 + Math.random() * 1000);
+            }
+        }
+
+        chatSendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+</body>
+</html>
